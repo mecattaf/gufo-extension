@@ -27,6 +27,34 @@
       ],
       "source": "https://github.com/D3rPapst/ace-step-gufo-extension"
     },
+    "call_diarization": {
+      "base_model": "Nemotron 3.5 Transcribe",
+      "description": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B on Strix Halo: speaker-attributed transcription with word times and overlapping speakers, on Vulkan",
+      "drafting": [],
+      "homepage": "https://github.com/mecattaf/call-diarization-gufo-extension",
+      "image_input": false,
+      "license": "MIT AND Apache-2.0",
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "quantization": [
+        "IQ4_NL",
+        "F16"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.110",
+          "digest": "sha256:e40c3fae2c6f501f5e96506514a5c34f9f53f543db10351f9e2871a44400d93a",
+          "notes": "First registry release. Needs a Gufo built from main at e7b6c36e or later (extension API 0.3.110, with gufo-org/gufo#1869): no tagged release carries it yet, so 0.42.0 (0.3.92) does not build this. Needs NeMo-Speech.cpp 0.3.1 built from its pinned commit with this repository's patch (README, Build requirements). Built, CPU-tested and measured on Linux x86-64, Radeon 8060S (gfx1151), RADV Vulkan driver, with Gufo e7b6c36e and context 73728: 21.47% DER (13.74% at +/-250 ms) and 11.08% cpWER on AMI ES2004a (1,049 s of audio in 85 s), 24.62% / 16.40% and 21.51% on held-out IS1009a (600 s in 41 s). Encoder and decoder GPU execution is verified on every transcript. Words vary slightly with the requests a server handled before: 11.08% to 11.68% cpWER on ES2004a, same DER. Vulkan only, no drafting. At most one hour of audio per request, and it must fit --context: 73728 covers an hour, the serve asr default 213 s. Speakers are anonymous slots; measured on two English meetings.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "ed26d1d6f2bd7d0e7cc28073f85a9abfc8e3cce9",
+          "version": "0.1.2"
+        }
+      ],
+      "source": "https://github.com/mecattaf/call-diarization-gufo-extension"
+    },
     "cohere_transcribe": {
       "base_model": "Cohere Transcribe 2",
       "description": "Cohere Transcribe 2 (2B) speech recognition in 14 languages on the Strix Halo NPU",
