@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "clef2",
+  "description": "Cloudflare's Clef-2 decision model (choice, yes/no and score questions over a JSON state, text) as a decision provider on the GPU (HIP, gfx1151), from the official release files",
+  "homepage": "https://github.com/mecattaf/clef2-gufo-extension",
+  "license": "MIT AND Apache-2.0",
+  "maintainers": [
+    "@mecattaf"
+  ],
+  "source": "https://github.com/mecattaf/clef2-gufo-extension",
+  "base_model": "Clef-2",
+  "quantization": [
+    "Q8_0"
+  ],
+  "drafting": [],
+  "image_input": false,
+  "releases": [
+    {
+      "version": "0.1.1",
+      "revision": "726645972ecf09f814e278a407dda86ec6131e6a",
+      "digest": "sha256:2becf2aa28572a2bd221127b0820d73e39b0c4bd1982ca477dc3fb9d80d0c1dc",
+      "api_version": ">= 0.3.111",
+      "platforms": [
+        "linux"
+      ],
+      "notes": "Requires the experimental Qwen4-35B-A3B traits header proposed in mecattaf/gufo at d91c00ae. This candidate uses the host declarations and requires HIP with hipBLAS. Built and installed offline on Linux against that SDK. GPU numbers are from 0.1.0 with Gufo 0.41.0. The maximum probability difference of 0.125 exceeded the 0.05 target. GPU parity on 0.1.1 remains unverified."
+    }
+  ]
+}
