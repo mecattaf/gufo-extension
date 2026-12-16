@@ -27,6 +27,34 @@
       ],
       "source": "https://github.com/D3rPapst/ace-step-gufo-extension"
     },
+    "call_diarization": {
+      "base_model": "Nemotron 3.5 Transcribe",
+      "description": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B on Strix Halo: speaker-attributed transcription with word times and overlapping speakers, on Vulkan",
+      "drafting": [],
+      "homepage": "https://github.com/mecattaf/call-diarization-gufo-extension",
+      "image_input": false,
+      "license": "MIT AND Apache-2.0",
+      "maintainers": [
+        "@mecattaf"
+      ],
+      "quantization": [
+        "IQ4_NL",
+        "F16"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.110",
+          "digest": "sha256:6f89a629bca889fffb70289f45e09c21b97ae33f9e2fe39fb1f48c81308899c7",
+          "notes": "Requires Gufo e7b6c36e or later with API 0.3.110 and NeMo-Speech.cpp 0.3.1 built with this revision's patch. Rebuild the SDK even if you have an earlier ABI 3 library. The single-sequence decoder clears its idle cache between admissions. On Linux gfx1151 RADV, context 73728, the whole AMI ES2004a recording gave byte-identical responses in positions one, two and four. DER 21.47% (13.74% at +/-250 ms), cpWER 11.12%. Held-out IS1009a scored 24.62% / 16.40% DER and 21.88% cpWER. Both components ran on the GPU. Vulkan only, one request at a time, no drafting. One-hour provider limit. Longest recording measured 1049 s.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "3ca93a95f9ca8dae00dcbba3d69f03701fbfd15e",
+          "version": "0.1.2"
+        }
+      ],
+      "source": "https://github.com/mecattaf/call-diarization-gufo-extension"
+    },
     "cohere_transcribe": {
       "base_model": "Cohere Transcribe 2",
       "description": "Cohere Transcribe 2 (2B) speech recognition in 14 languages on the Strix Halo NPU",
